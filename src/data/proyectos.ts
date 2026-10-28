@@ -53,6 +53,22 @@ export const proyectos: Proyecto[] = [
     destacado: 'SOLD OUT',
   },
   {
+    slug: 'cafeteria-de-barrio',
+    marca: 'Cafetería de especialidad · Buenos Aires',
+    titulo: 'Dos campañas para que el barrio la conozca',
+    descripcion:
+      'Una cafetería de especialidad que reabrió en un local nuevo y quería hacerse conocida en el barrio: dos campañas cerradas, una en el local y otra con instituciones cercanas.',
+    etiquetas: ['Campaña', 'Gastronomía'],
+    sello: 'EN CURSO',
+    desafio: 'Reabrir en un local nuevo y sumar clientes del barrio, sin sumar un fee mensual.',
+    hice: [
+      'Una campaña en el local: un especial del día a precio promo, con afiches en la cafetería y en el barrio.',
+      'Una campaña con 9 instituciones cercanas: 800 flyers con descuento y un beneficio diario para quienes se suman a la comunidad.',
+      'Coordino instituciones e impresiones, y mido canjes y resultados para decidir los próximos pasos.',
+    ],
+    resultado: 'En marcha desde noviembre de 2026. Cuando cierre, sumo acá los resultados.',
+  },
+  {
     slug: 'disoluta',
     marca: 'Cervecería Rabieta',
     titulo: 'DISOLUTA, una edición limitada con relato',
