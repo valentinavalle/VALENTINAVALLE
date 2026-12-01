@@ -1,22 +1,23 @@
 /* ==========================================================================
-   Lima eléctrica — tokens y estilos base
+   Rojo, crema y oliva — tokens y estilos base
    ========================================================================== */
 
 :root {
-  /* Paleta */
-  --violeta: #6b3df5;
-  --lima: #c8f53b;
-  --rosa: #ff5ca8;
-  --tinta: #1a1033;
-  --lavanda: #f6f3ff;
-  --blanco: #ffffff;
-  /* Texto secundario sobre blanco/lavanda (cumple AA) */
-  --tinta-suave: #524f66;
+  /* Paleta: rojo intenso, crema, amarillo, oliva y marrón casi negro */
+  --rojo: #be151b;
+  --amarillo: #f7da55;
+  --hueso: #fbf3e4;
+  --crema: #f4ebda;
+  --oliva: #4a5126;
+  --marron: #1f1610;
+  --blanco: #fffbf4;
+  /* Texto secundario sobre crema/blanco (cumple AA) */
+  --marron-suave: #5e4b3e;
   /* Línea fina sobre fondos claros */
-  --linea: #ddd6f7;
+  --linea: #e4d5bb;
 
   /* Tipografía */
-  --fuente-titulo: 'Unbounded', 'Trebuchet MS', 'Arial Black', system-ui, sans-serif;
+  --fuente-titulo: 'Bricolage Grotesque', 'Trebuchet MS', 'Arial Black', system-ui, sans-serif;
   --fuente-cuerpo: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
   /* Formas */
@@ -32,34 +33,43 @@
   --seccion-y: clamp(4rem, 9vw, 7rem);
 
   /* Contexto de color (las secciones lo redefinen) */
-  --fg: var(--tinta);
-  --fg-suave: var(--tinta-suave);
+  --fg: var(--marron);
+  --fg-suave: var(--marron-suave);
   --bg: var(--blanco);
-  --foco: var(--violeta);
-  --enlace: var(--violeta);
+  --foco: var(--rojo);
+  --enlace: var(--rojo);
 }
 
 /* Secciones temáticas: definen texto, foco y enlaces para su fondo */
-.tema-violeta {
+.tema-rojo {
   --fg: var(--blanco);
   --fg-suave: var(--blanco);
-  --bg: var(--violeta);
-  --foco: var(--lima);
-  --enlace: var(--lima);
+  --bg: var(--rojo);
+  --foco: var(--amarillo);
+  --enlace: var(--amarillo);
   background: var(--bg);
   color: var(--fg);
 }
-.tema-tinta {
+.tema-marron {
   --fg: var(--blanco);
-  --fg-suave: #d9d6e8;
-  --bg: var(--tinta);
-  --foco: var(--lima);
-  --enlace: var(--lima);
+  --fg-suave: #e9dcc6;
+  --bg: var(--marron);
+  --foco: var(--amarillo);
+  --enlace: var(--amarillo);
   background: var(--bg);
   color: var(--fg);
 }
-.tema-lavanda {
-  --bg: var(--lavanda);
+.tema-oliva {
+  --fg: var(--hueso);
+  --fg-suave: var(--crema);
+  --bg: var(--oliva);
+  --foco: var(--amarillo);
+  --enlace: var(--amarillo);
+  background: var(--bg);
+  color: var(--fg);
+}
+.tema-crema {
+  --bg: var(--crema);
   background: var(--bg);
 }
 .tema-blanco {
@@ -84,7 +94,7 @@ html {
 body {
   margin: 0;
   background: var(--blanco);
-  color: var(--tinta);
+  color: var(--marron);
   font-family: var(--fuente-cuerpo);
   font-size: 1.0625rem;
   line-height: 1.65;
@@ -136,8 +146,8 @@ button {
   left: 1rem;
   top: -4rem;
   z-index: 100;
-  background: var(--lima);
-  color: var(--tinta);
+  background: var(--amarillo);
+  color: var(--marron);
   padding: 0.7rem 1.2rem;
   border-radius: var(--pildora);
   font-weight: 500;
@@ -145,7 +155,7 @@ button {
 }
 .saltar:focus {
   top: 0.75rem;
-  outline: 3px solid var(--tinta);
+  outline: 3px solid var(--marron);
 }
 
 .solo-lectores {
@@ -173,13 +183,13 @@ button {
 /* ---------- Tipografía ---------- */
 .titulo {
   font-family: var(--fuente-titulo);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.01em;
 }
 .titulo-seccion {
   font-family: var(--fuente-titulo);
-  font-weight: 700;
+  font-weight: 800;
   font-size: clamp(1.75rem, 4.6vw, 3rem);
   line-height: 1.1;
   letter-spacing: -0.01em;
@@ -198,9 +208,9 @@ button {
   color: var(--fg-suave);
   max-width: 46ch;
 }
-.subrayado-lima {
+.subrayado-amarillo {
   text-decoration: underline;
-  text-decoration-color: var(--lima);
+  text-decoration-color: var(--amarillo);
   text-decoration-thickness: 0.22em;
   text-underline-offset: 0.12em;
 }
@@ -238,27 +248,27 @@ button {
 .btn:active {
   transform: translateY(-1px);
 }
-/* Sobre lima/rosa el texto va siempre en tinta */
-.btn--lima {
-  background: var(--lima);
-  color: var(--tinta);
+/* Sobre amarillo/hueso el texto va siempre en marron */
+.btn--amarillo {
+  background: var(--amarillo);
+  color: var(--marron);
 }
-.btn--lima:hover {
-  background: var(--blanco);
+.btn--amarillo:hover {
+  background: var(--hueso);
 }
-.btn--rosa {
-  background: var(--rosa);
-  color: var(--tinta);
+.btn--hueso {
+  background: var(--hueso);
+  color: var(--marron);
 }
-.btn--rosa:hover {
-  background: var(--blanco);
+.btn--hueso:hover {
+  background: var(--amarillo);
 }
-.btn--violeta {
-  background: var(--violeta);
+.btn--rojo {
+  background: var(--rojo);
   color: var(--blanco);
 }
-.btn--violeta:hover {
-  background: var(--tinta);
+.btn--rojo:hover {
+  background: var(--marron);
 }
 .btn--borde-claro {
   border-color: var(--blanco);
@@ -267,7 +277,7 @@ button {
 }
 .btn--borde-claro:hover {
   background: var(--blanco);
-  color: var(--violeta);
+  color: var(--rojo);
 }
 
 /* ---------- Chips y etiquetas ---------- */
@@ -276,8 +286,8 @@ button {
   align-items: center;
   padding: 0.4rem 1rem;
   border-radius: var(--pildora);
-  background: var(--lavanda);
-  color: var(--tinta);
+  background: var(--crema);
+  color: var(--marron);
   font-size: 0.9375rem;
   font-weight: 500;
   border: 1.5px solid var(--linea);
@@ -286,8 +296,8 @@ button {
   display: inline-flex;
   padding: 0.25rem 0.85rem;
   border-radius: var(--pildora);
-  background: var(--rosa);
-  color: var(--tinta);
+  background: var(--hueso);
+  color: var(--marron);
   font-size: 0.8125rem;
   font-weight: 500;
 }
@@ -299,8 +309,8 @@ button {
   width: 3.25rem;
   height: 3.25rem;
   border-radius: 50%;
-  background: var(--lima);
-  color: var(--tinta);
+  background: var(--amarillo);
+  color: var(--marron);
   font-family: var(--fuente-titulo);
   font-weight: 700;
   font-size: 1rem;
@@ -317,10 +327,18 @@ button {
       opacity 0.7s ease,
       transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
     transition-delay: var(--retraso, 0s);
+    /* Red de seguridad: si el JS no llega a correr, el contenido aparece igual. */
+    animation: seguro-visible 0.01s linear 6s forwards;
   }
   .js .reveal.visible {
     opacity: 1;
     transform: none;
+  }
+  @keyframes seguro-visible {
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 

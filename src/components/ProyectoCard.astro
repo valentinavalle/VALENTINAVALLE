@@ -10,7 +10,7 @@ interface Props {
 const { proyecto, numero } = Astro.props;
 const portada = fotosDeProyecto(proyecto.slug)[0];
 // Sin foto, la tarjeta lleva una portada tipográfica; el color rota según el orden.
-const tonos = ['violeta', 'tinta', 'lima', 'rosa'];
+const tonos = ['rojo', 'oliva', 'amarillo', 'marron'];
 const tono = tonos[(Number(numero) - 1) % tonos.length];
 ---
 
@@ -48,7 +48,7 @@ const tono = tonos[(Number(numero) - 1) % tonos.length];
     height: 100%;
     display: flex;
     flex-direction: column;
-    background: var(--lavanda);
+    background: var(--crema);
     border-radius: var(--radio-m);
     padding: 0.75rem 0.75rem 0;
     transition:
@@ -58,11 +58,11 @@ const tono = tonos[(Number(numero) - 1) % tonos.length];
   }
   .card:hover {
     transform: translateY(-6px);
-    background: var(--violeta);
+    background: var(--rojo);
     color: var(--blanco);
   }
   .card:has(a:focus-visible) {
-    outline: 3px solid var(--violeta);
+    outline: 3px solid var(--rojo);
     outline-offset: 4px;
   }
   .card__foto {
@@ -92,31 +92,31 @@ const tono = tonos[(Number(numero) - 1) % tonos.length];
     border-radius: 50%;
     background: var(--acento);
   }
-  .card__portada--violeta {
-    background: var(--violeta);
-    color: var(--blanco);
-    --acento: var(--lima);
+  .card__portada--rojo {
+    background: var(--rojo);
+    color: var(--hueso);
+    --acento: var(--amarillo);
   }
-  .card__portada--tinta {
-    background: var(--tinta);
-    color: var(--lima);
-    --acento: var(--violeta);
+  .card__portada--marron {
+    background: var(--marron);
+    color: var(--amarillo);
+    --acento: var(--rojo);
   }
-  .card__portada--lima {
-    background: var(--lima);
-    color: var(--tinta);
-    --acento: var(--rosa);
+  .card__portada--amarillo {
+    background: var(--amarillo);
+    color: var(--marron);
+    --acento: var(--rojo);
   }
-  .card__portada--rosa {
-    background: var(--rosa);
-    color: var(--tinta);
-    --acento: var(--violeta);
+  .card__portada--oliva {
+    background: var(--oliva);
+    color: var(--hueso);
+    --acento: var(--amarillo);
   }
   .card__portada-numero {
     position: relative;
     z-index: 1;
     font-family: var(--fuente-titulo);
-    font-weight: 700;
+    font-weight: 800;
     font-size: clamp(2.75rem, 7vw, 3.75rem);
     line-height: 1;
     letter-spacing: -0.03em;
@@ -144,8 +144,8 @@ const tono = tonos[(Number(numero) - 1) % tonos.length];
     top: 0.85rem;
     padding: 0.35rem 0.9rem;
     border-radius: var(--pildora);
-    background: var(--rosa);
-    color: var(--tinta);
+    background: var(--hueso);
+    color: var(--marron);
     font-family: var(--fuente-titulo);
     font-weight: 700;
     font-size: 0.72rem;
@@ -162,7 +162,7 @@ const tono = tonos[(Number(numero) - 1) % tonos.length];
     font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.4;
-    color: var(--tinta-suave);
+    color: var(--marron-suave);
     display: -webkit-box;
     -webkit-line-clamp: 2;
     line-clamp: 2;
@@ -171,7 +171,7 @@ const tono = tonos[(Number(numero) - 1) % tonos.length];
     transition: color 0.25s ease;
   }
   .card:hover .card__marca {
-    color: var(--lima);
+    color: var(--amarillo);
   }
   .card__titulo {
     font-family: var(--fuente-titulo);
@@ -198,10 +198,10 @@ const tono = tonos[(Number(numero) - 1) % tonos.length];
     padding-top: 0.75rem;
     font-weight: 500;
     font-size: 0.9375rem;
-    color: var(--violeta);
+    color: var(--rojo);
     transition: color 0.25s ease;
   }
   .card:hover .card__mas {
-    color: var(--lima);
+    color: var(--amarillo);
   }
 </style>

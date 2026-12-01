@@ -8,83 +8,108 @@ export const perfil = {
   nombrePila: 'Valentina',
   apellido: 'Valle',
   ubicacion: 'Buenos Aires, Argentina',
-  bajada: 'Lanzamientos y experiencias de marca para bebidas y gastronomía. De la idea a la acción.',
+  rol: 'Project manager de marketing',
+  bajada: 'Campañas, lanzamientos y creadores de contenido, de la estrategia a la ejecución.',
 
   // Se usan en <title>, meta description y al compartir el link (Open Graph).
   seo: {
-    titulo: 'Valentina Valle · Lanzamientos y experiencias de marca',
+    titulo: 'Valentina Valle · Project manager de marketing y brand experience',
     descripcion:
-      'Soy Valentina Valle, Licenciada en Comunicación Social con más de cinco años en marketing y brand experience. Lanzo productos y armo experiencias de marca para bebidas y gastronomía: campañas creativas con creadores, prensa y una acción que la gente vive. Buenos Aires.',
+      'Licenciada en Comunicación Social con seis años en marketing y brand experience (Cervecería Rabieta, Grupo La Emilia, Grupo Sancor Seguros). Busco sumarme a una agencia o a una marca como project manager, account, brand manager o en influencer marketing. Buenos Aires.',
   },
 
   contacto: {
-    mail: 'valentinavpicco@gmail.com',
+    mail: 'valentina.valle@outlook.es',
     whatsappTexto: '+54 9 11 3840-6375',
     whatsappLink: 'https://wa.me/5491138406375',
     linkedin: 'https://www.linkedin.com/in/valentina-valle1',
-    // El PDF va en public/cv/ con exactamente este nombre.
+    // Los PDF van en public/cv/ con exactamente estos nombres.
     cv: '/cv/CV_Valentina_Valle_2026.pdf',
+    cvEn: '/cv/CV_Valentina_Valle_2026_EN.pdf',
   },
 
   navegacion: [
     { etiqueta: 'Sobre mí', href: '#sobre-mi' },
-    { etiqueta: 'Qué hago', href: '#que-hago' },
-    { etiqueta: 'Proyectos', href: '#proyectos' },
+    { etiqueta: 'Qué busco', href: '#que-busco' },
+    { etiqueta: 'Trabajos', href: '#proyectos' },
     { etiqueta: 'Trayectoria', href: '#trayectoria' },
   ],
 
   hero: {
-    sello: 'Disponible para nuevos proyectos',
+    sello: 'Buscando mi próximo equipo',
   },
 
   sobreMi: {
     titulo: 'Sobre mí',
     texto:
-      'Licenciada en Comunicación Social, con más de cinco años en marketing y brand experience en Sancor Seguros, Cervecería Rabieta y Grupo La Emilia. Hoy lanzo productos y armo experiencias para marcas de bebidas y gastronomía.',
-    // Se muestra en lugar de la foto mientras no subas una a src/assets/perfil/.
+      'Soy Licenciada en Comunicación Social, orientación Publicidad, con seis años en marketing y brand experience en Grupo Sancor Seguros, Cervecería Rabieta y Grupo La Emilia. Llevo campañas, lanzamientos y activaciones desde la estrategia hasta la ejecución, en portfolios multimarca: presupuestos, cronogramas y coordinación de equipos, agencias y proveedores. Uso IA todos los días para contenido, planificación y automatización.',
+    // Se muestra en lugar de la foto (el sitio va sin foto).
     cita: 'Me muevo igual de cómoda en lo creativo que en lo operativo.',
     cifras: [
-      { valor: '+5', etiqueta: 'años en marketing, marca y brand experience' },
-      { valor: '11', etiqueta: 'marcas a mi cargo en eventos en Grupo La Emilia' },
-      { valor: '9', etiqueta: 'eventos en paralelo en el pico de la temporada' },
-      { valor: '3', etiqueta: 'marcas en simultáneo en Rabieta' },
+      { valor: '6', etiqueta: 'años en marketing y brand experience' },
+      { valor: '11', etiqueta: 'marcas en simultáneo en Grupo La Emilia' },
+      { valor: '3', etiqueta: 'marcas con identidad propia en Rabieta: Rabieta, Pampa y Guinness' },
+      { valor: 'C1', etiqueta: 'de inglés' },
     ],
   },
 
-  // Especialidades: máximo 3, texto corto y un ejemplo que linkea a su caso (slug de proyectos.ts).
+  // Lo que sé hacer: máximo 3, texto corto y un ejemplo que linkea a su caso (slug de proyectos.ts).
   servicios: {
-    titulo: 'Qué hago',
-    bajada: 'Para marcas de bebidas y gastronomía. Por proyecto o con fee mensual.',
+    titulo: 'Lo que sé hacer',
+    bajada: 'Tres cosas que hice muchas veces y quiero seguir haciendo.',
     items: [
       {
+        icono: 'gestion',
+        titulo: 'Proyectos y cuentas',
+        texto: 'Cronogramas, presupuestos y coordinación con áreas internas, agencias y proveedores, de punta a punta.',
+        ejemplo: { texto: 'Eventos de 11 marcas a la vez', slug: 'portfolio-eventos-motos' },
+      },
+      {
         icono: 'lanzamiento',
-        titulo: 'Lanzamientos',
-        texto: 'Productos nuevos, ediciones limitadas y colaboraciones entre marcas, con creadores y prensa.',
-        ejemplo: { texto: 'Rabieta × Kakawa, sold out', slug: 'rabieta-x-kakawa' },
+        titulo: 'Marca y lanzamientos',
+        texto: 'Campañas y lanzamientos para marcas con identidad, incluidas campañas globales adaptadas al mercado local.',
+        ejemplo: { texto: 'DISOLUTA, edición limitada', slug: 'disoluta' },
       },
       {
         icono: 'eventos',
-        titulo: 'Experiencias de marca',
-        texto: 'Degustaciones, pop-ups y activaciones en ferias y festivales, de la idea al cierre.',
-        ejemplo: { texto: 'Primavera de Pampa y Rabieta', slug: 'primavera-pampa-rabieta' },
-      },
-      {
-        icono: 'gestion',
-        titulo: 'PM de marketing',
-        texto: 'Me sumo por horas a tu marca o agencia y llevo los proyectos de punta a punta.',
-        ejemplo: { texto: 'Eventos de 11 marcas a la vez', slug: 'portfolio-eventos-motos' },
+        titulo: 'Creadores y UGC',
+        texto: 'Selección de perfiles, briefs y gestión de creadores de contenido para campañas y lanzamientos.',
+        ejemplo: { texto: 'Una cerveza que se agotó con UGC', slug: 'influencers-ugc' },
       },
     ],
   },
 
+  // Lo que me gustaría hacer: puestos en orden de preferencia y cómo quiero trabajar.
+  busqueda: {
+    titulo: 'Qué busco',
+    bajada:
+      'Quiero sumarme a un equipo en relación de dependencia, en una agencia o en una marca con identidad. Me interesan especialmente bebidas, gastronomía, lifestyle y consumo.',
+    roles: [
+      {
+        titulo: 'Project manager o ejecutiva de cuentas',
+        texto: 'En agencias creativas o integrales, llevando cuentas y proyectos de punta a punta.',
+      },
+      {
+        titulo: 'Brand manager o coordinadora de marketing',
+        texto: 'En marcas con identidad: bebidas, gastronomía, lifestyle y consumo.',
+      },
+      {
+        titulo: 'Influencer marketing y contenidos',
+        texto: 'Estrategia con creadores, UGC y contenidos.',
+      },
+    ],
+    modalidad: ['Relación de dependencia', 'Full time o part time', 'Híbrido o remoto', 'Buenos Aires'],
+    nota: 'De marzo a noviembre de 2027 curso Creatividad Integral en Brother, Escuela de Creativos, para sumar conceptualización y redacción a la gestión de proyectos.',
+  },
+
   proyectos: {
-    titulo: 'Proyectos',
-    bajada: 'Elegí uno y te cuento cómo lo hice.',
+    titulo: 'Trabajos realizados',
+    bajada: 'Algunos proyectos que llevé. Elegí uno y te cuento cómo lo hice.',
   },
 
   marcas: {
     titulo: 'Marcas con las que trabajé',
-    bajada: 'Bebidas, seguros y movilidad: empecé en grandes marcas y hoy llevo esa escala a cervecerías, cafés, bares y marcas nuevas.',
+    bajada: 'Bebidas, gastronomía, seguros y movilidad: marcas grandes y marcas chicas, cada una con su propia identidad.',
     items: [
       'Cervecería Rabieta',
       'Guinness',
@@ -109,20 +134,23 @@ export const perfil = {
     titulo: 'Trayectoria',
     items: [
       {
-        fecha: 'Oct 2026 – hoy',
-        empresa: 'Freelance',
-        rol: 'Lanzamientos y experiencias de marca',
+        fecha: 'Nov 2026 – hoy',
+        empresa: 'Consultora freelance',
+        rol: 'Marketing',
         actual: true,
-        puntos: ['Lanzamientos, experiencias de marca y PM de marketing para bebidas y gastronomía.'],
+        puntos: [
+          'Influencer marketing para una empresa del exterior: reclutamiento y gestión de creadores UGC en Argentina.',
+          'Campañas y proyectos de comunicación para locales gastronómicos.',
+        ],
       },
       {
         fecha: 'Sep 2025 – Oct 2026',
         empresa: 'Grupo La Emilia',
         rol: 'Responsable de Eventos y Brand Experience',
         puntos: [
-          'Eventos y activaciones de 11 marcas, con hasta 9 en paralelo.',
-          'Lanzamiento de MALAGUTI en Argentina.',
-          'Presupuesto anual, proveedores, logística y reportes.',
+          'Eventos y activaciones de las marcas de motos, bicicletas y lifestyle del grupo, con cronogramas y presupuesto por marca.',
+          'Coordinación con compras, logística, comercial, planta, distribuidores, agencias y proveedores.',
+          'KPI del área, reportes y encuestas de satisfacción. Contenidos creativos y guiones junto a Marketing.',
         ],
       },
       {
@@ -130,9 +158,10 @@ export const perfil = {
         empresa: 'Cervecería Rabieta',
         rol: 'Marketing & Brand Experience Senior',
         puntos: [
-          'Marketing y brand experience de Rabieta, Pampa y Guinness.',
-          'Lanzamientos y colaboraciones: DISOLUTA y Rabieta × Kakawa.',
-          'Activaciones en Oktoberfest, San Patricio, rugby y ferias del Hipódromo.',
+          'Marketing y brand experience de Rabieta, Pampa y Guinness, cada una con su identidad.',
+          'Adaptación de las campañas globales de Guinness al mercado argentino, bajo los lineamientos de Diageo.',
+          'Lanzamiento de una cerveza con creadores UGC que seleccioné y briefeé: se agotó y abrió un canal nuevo para la compañía.',
+          'Campañas digitales con redes, influencers y prensa. Presupuesto del área y proveedores.',
         ],
       },
       {
@@ -140,73 +169,23 @@ export const perfil = {
         empresa: 'Grupo Sancor Seguros',
         rol: 'De pasante a Analista de Relaciones Institucionales',
         puntos: [
-          'Relación con prensa, análisis de medios y clipping.',
-          'Eventos corporativos y sponsoreo.',
-          'Experiencias en Movistar Arena y Teatro El Nacional.',
+          'Eventos corporativos y sponsoreo a nivel nacional.',
+          'Presupuesto del área y experiencias en Movistar Arena y Teatro El Nacional.',
         ],
       },
     ],
-  },
-
-  herramientas: {
-    titulo: 'Herramientas y formación',
-    herramientas: {
-      titulo: 'Herramientas',
-      items: ['SAP', 'Pilot', 'Emblue', 'Canva (avanzado)', 'Illustrator (básico)', 'Microsoft Office'],
-    },
-    metodologias: {
-      titulo: 'Metodologías',
-      items: ['Metodologías ágiles'],
-    },
-    formacion: {
-      titulo: 'Formación',
-      items: [
-        { titulo: 'Licenciatura en Comunicación Social, orientación Publicidad', detalle: 'UCES, 2026' },
-        { titulo: 'Liderazgo y Gestión de Equipos', detalle: 'Coderhouse, 2024' },
-      ],
-    },
-    idiomas: {
-      titulo: 'Idiomas',
-      items: [
-        { idioma: 'Español', nivel: 'nativo' },
-        { idioma: 'Inglés', nivel: 'C1' },
-        { idioma: 'Portugués', nivel: 'básico' },
-      ],
-    },
-  },
-
-  comoTrabajo: {
-    titulo: 'Cómo trabajo',
-    bajada: 'Modalidad remota o híbrida desde Buenos Aires, con reuniones presenciales cuando suman.',
-    pasos: [
-      { titulo: 'Diagnóstico', texto: 'Entiendo tu marca, tus objetivos y dónde estás hoy.' },
-      { titulo: 'Plan', texto: 'Defino alcance, cronograma y presupuesto.' },
-      { titulo: 'Ejecución', texto: 'Coordino creadores, proveedores, equipos y contenido.' },
-      { titulo: 'Reporte', texto: 'Mido resultados y propongo los próximos pasos.' },
+    formacion: [
+      { titulo: 'Creatividad Integral', detalle: 'Brother, Escuela de Creativos · 2027' },
+      { titulo: 'Licenciatura en Comunicación Social, orientación Publicidad', detalle: 'UCES · 2026' },
+      { titulo: 'Liderazgo y Gestión de Equipos', detalle: 'Coderhouse · 2024' },
     ],
-    items: [
-      {
-        titulo: 'Por proyecto',
-        texto: 'Un lanzamiento, una campaña de temporada o una experiencia: lo armamos con alcance y cronograma claros, y lo llevo hasta el cierre.',
-      },
-      {
-        titulo: 'Con fee mensual',
-        texto: 'Me sumo a tu marca o a tu agencia por horas, también en marca blanca, y llevo los lanzamientos y eventos del calendario.',
-      },
-    ],
-  },
-
-  verbal: {
-    titulo: 'VERBAL',
-    texto:
-      'Co-fundé VERBAL, una agencia boutique de estrategia, marketing y automatización con IA para marcas y PyMEs. Ahí me ocupo de la estrategia y los contenidos. Si tu proyecto necesita más que una persona, lo resolvemos con el equipo de VERBAL.',
-    // Si querés mostrar un botón a la web de la agencia, pegá acá su link (ej. 'https://...').
-    sitio: '',
+    idiomas: 'Español nativo · Inglés C1 · Portugués básico',
+    herramientas: 'SAP · Pilot · Emblue · Canva (avanzado) · Illustrator (básico) · Microsoft Office',
   },
 
   contactoSeccion: {
     titulo: 'Hablemos',
-    bajada: '¿Tenés un lanzamiento, una fecha o una experiencia en mente? Contame y te envío una propuesta a medida.',
+    bajada: 'Si tu agencia o tu marca busca a alguien para llevar proyectos, cuentas o creadores, escribime y te cuento más.',
   },
 };
 

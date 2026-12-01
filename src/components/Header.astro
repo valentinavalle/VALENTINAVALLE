@@ -3,7 +3,7 @@ import { perfil } from '../data/perfil';
 import Icono from './Icono.astro';
 ---
 
-<header class="cabecera tema-violeta">
+<header class="cabecera tema-rojo">
   <div class="contenedor cabecera__fila">
     <a href="/" class="cabecera__logo" aria-label={`${perfil.nombre}, ir al inicio`}>
       {perfil.nombrePila} <span>{perfil.apellido}</span>
@@ -32,7 +32,7 @@ import Icono from './Icono.astro';
           ))
         }
         <li class="cabecera__cta">
-          <a href="/#contacto" class="btn btn--rosa">Hablemos</a>
+          <a href="/#contacto" class="btn btn--hueso">Hablemos</a>
         </li>
       </ul>
     </nav>
@@ -63,7 +63,7 @@ import Icono from './Icono.astro';
     white-space: nowrap;
   }
   .cabecera__logo span {
-    color: var(--lima);
+    color: var(--amarillo);
   }
   .cabecera__boton {
     display: none;
@@ -107,7 +107,7 @@ import Icono from './Icono.astro';
   }
   .cabecera__nav a:not(.btn):hover,
   .cabecera__nav a[aria-current='true'] {
-    border-bottom-color: var(--lima);
+    border-bottom-color: var(--amarillo);
   }
   .cabecera__cta .btn {
     min-height: 44px;
@@ -127,7 +127,7 @@ import Icono from './Icono.astro';
     :global(.js) .cabecera__nav {
       position: absolute;
       inset: var(--alto-header) 0 auto 0;
-      background: var(--violeta);
+      background: var(--rojo);
       border-bottom: 1px solid rgb(255 255 255 / 0.16);
       padding: 1rem var(--gutter) 1.75rem;
       display: none;
@@ -150,7 +150,7 @@ import Icono from './Icono.astro';
       border-bottom: 0;
     }
     :global(.js) .cabecera__nav a[aria-current='true'] {
-      color: var(--lima);
+      color: var(--amarillo);
     }
     :global(.js) .cabecera__cta {
       border-bottom: 0 !important;

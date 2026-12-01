@@ -23,13 +23,15 @@ export interface Proyecto {
   /** Una o dos frases: se usa como meta description al compartir el caso. */
   descripcion: string;
   etiquetas: string[];
-  /** Sello rosa sobre la tarjeta (ej. "SOLD OUT"). */
+  /** En qué grupo aparece en el home: casos de marca o de experiencias. */
+  tipo: 'marca' | 'experiencia';
+  /** Sello sobre la tarjeta (ej. "EN CURSO"). */
   sello?: string;
   desafio?: string;
   /** Un texto o una lista de puntos. */
   hice: string | string[];
   resultado?: string;
-  /** Resultado grande en Unbounded, lima sobre violeta. */
+  /** Resultado grande, amarillo sobre rojo. */
   destacado?: string;
   /** Cifras grandes (ej. 6 marcas). */
   cifras?: Dato[];
@@ -41,19 +43,71 @@ export interface Proyecto {
 
 export const proyectos: Proyecto[] = [
   {
+    slug: 'influencers-ugc',
+    tipo: 'marca',
+    marca: 'Rabieta, Pampa y Guinness',
+    titulo: 'Influencers y UGC para tres marcas a la vez',
+    descripcion:
+      'Campañas con creadores para Rabieta, Pampa y Guinness en simultáneo, y el lanzamiento de una cerveza con creadores UGC que se agotó y abrió un canal nuevo para la compañía.',
+    etiquetas: ['Influencers', 'UGC'],
+    sello: 'SE AGOTÓ',
+    desafio: 'Sostener comunicación con creadores para tres marcas con personalidades distintas.',
+    hice: [
+      'Lancé una cerveza con una campaña de creadores UGC que seleccioné y briefeé yo.',
+      'Selección de perfiles, negociación de fees y condiciones, y coordinación de campañas UGC.',
+      'Adaptación de las campañas globales de Guinness al mercado argentino, bajo los lineamientos de Diageo.',
+      'Además capacité a nuevos ingresos del equipo.',
+    ],
+    resultado: 'La cerveza se agotó y abrió un canal que la compañía nunca había usado.',
+  },
+  {
     slug: 'rabieta-x-kakawa',
+    tipo: 'marca',
     marca: 'Cervecería Rabieta × Kakawa',
     titulo: 'Una cerveza de chocolate en colaboración',
     descripcion:
-      'Una cerveza de chocolate en colaboración con Kakawa: propuse la alianza, acordé las condiciones y coordiné el lanzamiento. Resultado: SOLD OUT.',
+      'Una cerveza de chocolate en colaboración con Kakawa: propuse la alianza, acordé las condiciones y coordiné el lanzamiento.',
     etiquetas: ['Lanzamiento', 'Colaboración'],
-    sello: 'SOLD OUT',
     desafio: 'Generar un lanzamiento distinto y atraer público nuevo con otra marca.',
     hice: 'Propuse la colaboración con la chocolatería, acordé las condiciones y coordiné el lanzamiento de punta a punta.',
-    destacado: 'SOLD OUT',
+  },
+  {
+    slug: 'disoluta',
+    tipo: 'marca',
+    marca: 'Cervecería Rabieta',
+    titulo: 'DISOLUTA, una edición limitada con relato',
+    descripcion:
+      'DISOLUTA, una coffee stout añejada en barricas de bourbon creada con la maestra cervecera y un poeta. Lideré el concepto, el cobranding y la comunicación.',
+    etiquetas: ['Lanzamiento', 'Cobranding'],
+    desafio: 'Lanzar un estilo único que se diferenciara del resto de la línea.',
+    hice: 'Una coffee stout añejada en barricas de bourbon, creada junto a la maestra cervecera y un poeta. Lideré el concepto, el cobranding con tostadores de café de especialidad y la comunicación.',
+    resultado: 'Una cerveza con historia propia, más allá del estilo.',
+  },
+  {
+    slug: 'primavera-pampa-rabieta',
+    tipo: 'marca',
+    marca: 'Pampa y Rabieta · Cervecería Rabieta',
+    titulo: 'Primavera: flores en el vaso',
+    descripcion:
+      'Una campaña de primavera para Pampa y Rabieta: picnic, creadores de contenido, difusión en medios y una cerveza de perfil floral.',
+    etiquetas: ['Campaña', 'Creadores', 'Lanzamiento'],
+    desafio: 'Celebrar la llegada de la primavera con acciones de marca para vivir y compartir.',
+    hice: 'Para Pampa organicé un picnic de primavera con producción de materiales, una campaña con creadores de contenido y difusión en medios. Desde Rabieta lanzamos una cerveza de perfil floral que unió las flores con el sabor.',
+    resultado: 'Campaña con presencia en redes y en medios, y una experiencia de marca propia de la temporada.',
+  },
+  {
+    slug: 'brut-ipa-rose',
+    tipo: 'marca',
+    marca: 'Cervecería Rabieta',
+    titulo: 'Brut IPA Rosé, por la prevención del cáncer de mama',
+    descripcion:
+      'Una campaña de octubre por la prevención del cáncer de mama: envíos especiales junto a otras marcas e invitaciones al bar para degustar una cerveza especial.',
+    etiquetas: ['Campaña', 'Cobranding'],
+    hice: 'Una campaña de octubre con envíos especiales armados junto a otras marcas en alianza con Rabieta, e invitaciones al bar para degustar una cerveza especial.',
   },
   {
     slug: 'cafeteria-de-barrio',
+    tipo: 'marca',
     marca: 'Cafetería de especialidad · Buenos Aires',
     titulo: 'Dos campañas para que el barrio la conozca',
     descripcion:
@@ -69,29 +123,27 @@ export const proyectos: Proyecto[] = [
     resultado: 'En marcha desde noviembre de 2026. Cuando cierre, sumo acá los resultados.',
   },
   {
-    slug: 'disoluta',
-    marca: 'Cervecería Rabieta',
-    titulo: 'DISOLUTA, una edición limitada con relato',
+    slug: 'portfolio-eventos-motos',
+    tipo: 'experiencia',
+    marca: '11 marcas · Grupo La Emilia',
+    titulo: 'Única responsable de eventos para todo un portfolio',
     descripcion:
-      'DISOLUTA, una coffee stout añejada en barricas de bourbon creada con la maestra cervecera y un poeta. Lideré el concepto, el cobranding y la comunicación.',
-    etiquetas: ['Lanzamiento', 'Cobranding'],
-    desafio: 'Lanzar un estilo único que se diferenciara del resto de la línea.',
-    hice: 'Una coffee stout añejada en barricas de bourbon, creada junto a la maestra cervecera y un poeta. Lideré el concepto, el cobranding con tostadores de café de especialidad y la comunicación.',
-    resultado: 'Una cerveza con historia propia, más allá del estilo.',
-  },
-  {
-    slug: 'primavera-pampa-rabieta',
-    marca: 'Pampa y Rabieta · Cervecería Rabieta',
-    titulo: 'Primavera: flores en el vaso',
-    descripcion:
-      'Una campaña de primavera para Pampa y Rabieta: picnic, creadores de contenido, difusión en medios y una cerveza de perfil floral.',
-    etiquetas: ['Campaña', 'Creadores', 'Lanzamiento'],
-    desafio: 'Celebrar la llegada de la primavera con acciones de marca para vivir y compartir.',
-    hice: 'Para Pampa organicé un picnic de primavera con producción de materiales, una campaña con creadores de contenido y difusión en medios. Desde Rabieta lanzamos una cerveza de perfil floral que unió las flores con el sabor.',
-    resultado: 'Campaña con presencia en redes y en medios, y una experiencia de marca propia de la temporada.',
+      'Responsable única de los eventos de 11 marcas en Grupo La Emilia: calendario, presupuesto, proveedores, logística, viajes y reporting.',
+    etiquetas: ['Eventos', 'Gestión de proyectos'],
+    hice: [
+      'Planificación del calendario anual, presupuesto, control de desvíos y gestión en SAP.',
+      'Búsqueda y negociación con proveedores, logística, viajes, merch, montaje, cierre y reporting de cada evento.',
+      'Coordinación con marketing, comercial, concesionarios, agencias y diseño.',
+    ],
+    cifras: [
+      { valor: '11', etiqueta: 'marcas' },
+      { valor: '1', etiqueta: 'responsable' },
+    ],
+    eventos: ['Agrobikes', 'Expomoto Gualeguaychú', 'Supercross Suzuki', 'Rider Fest', 'Motobeat', 'Moto Travel Fest'],
   },
   {
     slug: 'malaguti-lanzamiento',
+    tipo: 'experiencia',
     marca: 'MALAGUTI · Grupo La Emilia',
     titulo: 'Lanzamiento de una marca nueva en Argentina',
     descripcion:
@@ -103,6 +155,7 @@ export const proyectos: Proyecto[] = [
   },
   {
     slug: 'motomel-shark-150',
+    tipo: 'experiencia',
     marca: 'Motomel · Festival Un Poco de Ruido, Vélez',
     titulo: 'Pre-lanzamiento de la Shark 150',
     descripcion:
@@ -111,45 +164,6 @@ export const proyectos: Proyecto[] = [
     desafio: 'Mostrar una moto nueva en un festival de música y generar contacto real con el público.',
     hice: 'Diseñé una activación con jam en vivo donde el público tocaba instrumentos en tandas, más registro por QR con sorteo de una Skua 150. Armé el brief y coordiné a las promotoras.',
     resultado: 'Contactos propios captados para la marca y producto presentado antes de su salida.',
-  },
-  {
-    slug: 'portfolio-eventos-motos',
-    marca: '11 marcas · Grupo La Emilia',
-    titulo: 'Única responsable de eventos para todo un portfolio',
-    descripcion:
-      'Responsable única de los eventos de 11 marcas en Grupo La Emilia: calendario, presupuesto, proveedores, logística, viajes y reporting, con hasta nueve eventos en paralelo.',
-    etiquetas: ['Eventos', 'Gestión de proyectos'],
-    hice: [
-      'Planificación del calendario anual, presupuesto, control de desvíos y gestión en SAP.',
-      'Búsqueda y negociación con proveedores, logística, viajes, merch, montaje, cierre y reporting de cada evento.',
-      'Coordinación con marketing, comercial, concesionarios, agencias y diseño.',
-    ],
-    cifras: [
-      { valor: '11', etiqueta: 'marcas' },
-      { valor: '9', etiqueta: 'eventos en paralelo' },
-      { valor: '1', etiqueta: 'responsable' },
-    ],
-    eventos: ['Agrobikes', 'Expomoto Gualeguaychú', 'Supercross Suzuki', 'Rider Fest', 'Motobeat', 'Moto Travel Fest'],
-  },
-  {
-    slug: 'brut-ipa-rose',
-    marca: 'Cervecería Rabieta',
-    titulo: 'Brut IPA Rosé, por la prevención del cáncer de mama',
-    descripcion:
-      'Una campaña de octubre por la prevención del cáncer de mama: envíos especiales junto a otras marcas e invitaciones al bar para degustar una cerveza especial.',
-    etiquetas: ['Campaña', 'Cobranding'],
-    hice: 'Una campaña de octubre con envíos especiales armados junto a otras marcas en alianza con Rabieta, e invitaciones al bar para degustar una cerveza especial.',
-  },
-  {
-    slug: 'influencers-ugc',
-    marca: 'Rabieta, Pampa y Guinness',
-    titulo: 'Influencers y UGC para tres marcas a la vez',
-    descripcion:
-      'Campañas con creadores para Rabieta, Pampa y Guinness en simultáneo: selección de perfiles, fees, UGC y adaptación de campañas globales de Diageo.',
-    etiquetas: ['Influencers', 'UGC'],
-    desafio: 'Sostener comunicación con creadores para tres marcas con personalidades distintas.',
-    hice: 'Selección de perfiles, negociación de fees y condiciones, coordinación de campañas UGC y adaptación de campañas globales de Diageo al mercado local. Además capacité a nuevos ingresos del equipo.',
-    resultado: 'Campañas en simultáneo y un equipo que pasó a trabajar de forma autónoma.',
   },
 ];
 
