@@ -3,11 +3,11 @@ import { perfil } from '../data/perfil';
 import { proyectos, numeroDe } from '../data/proyectos';
 import ProyectoCard from './ProyectoCard.astro';
 
-// En el home se muestran los primeros 6 casos; el resto sigue teniendo su página.
-const enHome = proyectos.slice(0, 6);
+// En el home se muestran todos los casos.
+const enHome = proyectos;
 
 const { proyectos: textos } = perfil;
-// La tarjeta "¿Tenés un proyecto en mente?" completa la última fila de la grilla de 3 columnas.
+// La tarjeta "¿Tu equipo busca a alguien así?" completa la última fila de la grilla de 3 columnas.
 const resto = enHome.length % 3;
 const spanCta = resto === 0 ? 3 : 3 - resto;
 ---
@@ -26,8 +26,8 @@ const spanCta = resto === 0 ? 3 : 3 - resto;
         ))
       }
       <li class="cta-card reveal" style={`--span-cta: ${spanCta}`}>
-        <p class="cta-card__texto">¿Tenés un proyecto en mente?</p>
-        <a href="#contacto" class="btn btn--violeta">Hablemos</a>
+        <p class="cta-card__texto">¿Tu equipo busca a alguien así?</p>
+        <a href="#contacto" class="btn btn--rojo">Hablemos</a>
       </li>
     </ul>
   </div>
@@ -50,8 +50,8 @@ const spanCta = resto === 0 ? 3 : 3 - resto;
     gap: 1.5rem;
     padding: clamp(1.75rem, 4vw, 2.5rem);
     border-radius: var(--radio-m);
-    background: var(--rosa);
-    color: var(--tinta);
+    background: var(--hueso);
+    color: var(--marron);
   }
   .cta-card__texto {
     font-family: var(--fuente-titulo);

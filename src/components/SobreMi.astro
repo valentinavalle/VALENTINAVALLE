@@ -1,10 +1,7 @@
 ---
 import { perfil } from '../data/perfil';
-import { fotoDePerfil } from '../lib/imagenes';
-import Foto from './Foto.astro';
 
 const { sobreMi } = perfil;
-const foto = fotoDePerfil();
 ---
 
 <section id="sobre-mi" class="seccion tema-blanco" aria-labelledby="sobre-mi-titulo">
@@ -14,27 +11,10 @@ const foto = fotoDePerfil();
         <h2 id="sobre-mi-titulo" class="titulo-seccion reveal">{sobreMi.titulo}</h2>
         <p class="sobre__parrafo reveal" style="--retraso: 0.08s">{sobreMi.texto}</p>
       </div>
-      {
-        foto ? (
-          <div class="sobre__foto reveal" style="--retraso: 0.12s">
-            <span class="sobre__forma" aria-hidden="true" />
-            <Foto
-              src={foto}
-              alt={`Retrato de ${perfil.nombre}`}
-              leyenda="Foto de perfil"
-              ratio="4 / 5"
-              sizes="(min-width: 900px) 400px, 80vw"
-              widths={[360, 560, 800]}
-              class="sobre__img"
-            />
-          </div>
-        ) : (
-          <figure class="sobre__cita reveal" style="--retraso: 0.12s">
-            <blockquote>{sobreMi.cita}</blockquote>
-            <figcaption>{perfil.nombre}</figcaption>
-          </figure>
-        )
-      }
+      <figure class="sobre__cita reveal" style="--retraso: 0.12s">
+        <blockquote>{sobreMi.cita}</blockquote>
+        <figcaption>{perfil.nombre}</figcaption>
+      </figure>
     </div>
 
     <ul class="cifras reveal" aria-label="Algunas cifras">
@@ -61,32 +41,14 @@ const foto = fotoDePerfil();
     line-height: 1.7;
     max-width: 62ch;
   }
-  .sobre__foto {
-    position: relative;
-    width: min(100%, 340px);
-    justify-self: center;
-  }
-  .sobre__forma {
-    position: absolute;
-    inset: auto -6% -8% auto;
-    width: 62%;
-    aspect-ratio: 1;
-    border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
-    background: var(--rosa);
-  }
-  .sobre__foto :global(.sobre__img) {
-    position: relative;
-    border-radius: var(--radio-l);
-  }
-
   .sobre__cita {
     position: relative;
     justify-self: center;
     width: min(100%, 420px);
     padding: clamp(2rem, 5vw, 2.75rem);
     border-radius: var(--radio-l);
-    background: var(--tinta);
-    color: var(--blanco);
+    background: var(--oliva);
+    color: var(--hueso);
     transform: rotate(1.5deg);
   }
   .sobre__cita::after {
@@ -97,7 +59,7 @@ const foto = fotoDePerfil();
     width: 4.5rem;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: var(--rosa);
+    background: var(--amarillo);
   }
   .sobre__cita blockquote {
     margin: 0;
@@ -105,13 +67,13 @@ const foto = fotoDePerfil();
     font-weight: 700;
     font-size: clamp(1.4rem, 3.2vw, 1.85rem);
     line-height: 1.25;
-    color: var(--lima);
+    color: var(--amarillo);
   }
   .sobre__cita figcaption {
     margin-top: 1.25rem;
     font-weight: 500;
     font-size: 0.9375rem;
-    color: #d9d6e8;
+    color: var(--crema);
   }
 
   .cifras {
@@ -119,7 +81,7 @@ const foto = fotoDePerfil();
     display: grid;
     gap: 1.75rem;
     padding: clamp(1.75rem, 5vw, 3.25rem);
-    background: var(--violeta);
+    background: var(--rojo);
     color: var(--blanco);
     border-radius: var(--radio-l);
   }
@@ -133,7 +95,7 @@ const foto = fotoDePerfil();
     font-weight: 700;
     font-size: clamp(3rem, 9vw, 4.75rem);
     line-height: 1;
-    color: var(--lima);
+    color: var(--amarillo);
     min-width: 1.1ch;
   }
   .cifra__etiqueta {

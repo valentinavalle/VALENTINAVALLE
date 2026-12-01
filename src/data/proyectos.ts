@@ -23,13 +23,13 @@ export interface Proyecto {
   /** Una o dos frases: se usa como meta description al compartir el caso. */
   descripcion: string;
   etiquetas: string[];
-  /** Sello rosa sobre la tarjeta (ej. "SOLD OUT"). */
+  /** Sello sobre la tarjeta (ej. "EN CURSO"). */
   sello?: string;
   desafio?: string;
   /** Un texto o una lista de puntos. */
   hice: string | string[];
   resultado?: string;
-  /** Resultado grande en Unbounded, lima sobre violeta. */
+  /** Resultado grande, amarillo sobre rojo. */
   destacado?: string;
   /** Cifras grandes (ej. 6 marcas). */
   cifras?: Dato[];
@@ -41,32 +41,31 @@ export interface Proyecto {
 
 export const proyectos: Proyecto[] = [
   {
+    slug: 'influencers-ugc',
+    marca: 'Rabieta, Pampa y Guinness',
+    titulo: 'Influencers y UGC para tres marcas a la vez',
+    descripcion:
+      'Campañas con creadores para Rabieta, Pampa y Guinness en simultáneo, y el lanzamiento de una cerveza con creadores UGC que se agotó y abrió un canal nuevo para la compañía.',
+    etiquetas: ['Influencers', 'UGC'],
+    sello: 'SE AGOTÓ',
+    desafio: 'Sostener comunicación con creadores para tres marcas con personalidades distintas.',
+    hice: [
+      'Lancé una cerveza con una campaña de creadores UGC que seleccioné y briefeé yo.',
+      'Selección de perfiles, negociación de fees y condiciones, y coordinación de campañas UGC.',
+      'Adaptación de las campañas globales de Guinness al mercado argentino, bajo los lineamientos de Diageo.',
+      'Además capacité a nuevos ingresos del equipo.',
+    ],
+    resultado: 'La cerveza se agotó y abrió un canal que la compañía nunca había usado.',
+  },
+  {
     slug: 'rabieta-x-kakawa',
     marca: 'Cervecería Rabieta × Kakawa',
     titulo: 'Una cerveza de chocolate en colaboración',
     descripcion:
-      'Una cerveza de chocolate en colaboración con Kakawa: propuse la alianza, acordé las condiciones y coordiné el lanzamiento. Resultado: SOLD OUT.',
+      'Una cerveza de chocolate en colaboración con Kakawa: propuse la alianza, acordé las condiciones y coordiné el lanzamiento.',
     etiquetas: ['Lanzamiento', 'Colaboración'],
-    sello: 'SOLD OUT',
     desafio: 'Generar un lanzamiento distinto y atraer público nuevo con otra marca.',
     hice: 'Propuse la colaboración con la chocolatería, acordé las condiciones y coordiné el lanzamiento de punta a punta.',
-    destacado: 'SOLD OUT',
-  },
-  {
-    slug: 'cafeteria-de-barrio',
-    marca: 'Cafetería de especialidad · Buenos Aires',
-    titulo: 'Dos campañas para que el barrio la conozca',
-    descripcion:
-      'Una cafetería de especialidad que reabrió en un local nuevo y quería hacerse conocida en el barrio: dos campañas cerradas, una en el local y otra con instituciones cercanas.',
-    etiquetas: ['Campaña', 'Gastronomía'],
-    sello: 'EN CURSO',
-    desafio: 'Reabrir en un local nuevo y sumar clientes del barrio, sin sumar un fee mensual.',
-    hice: [
-      'Una campaña en el local: un especial del día a precio promo, con afiches en la cafetería y en el barrio.',
-      'Una campaña con 9 instituciones cercanas: 800 flyers con descuento y un beneficio diario para quienes se suman a la comunidad.',
-      'Coordino instituciones e impresiones, y mido canjes y resultados para decidir los próximos pasos.',
-    ],
-    resultado: 'En marcha desde noviembre de 2026. Cuando cierre, sumo acá los resultados.',
   },
   {
     slug: 'disoluta',
@@ -91,6 +90,24 @@ export const proyectos: Proyecto[] = [
     resultado: 'Campaña con presencia en redes y en medios, y una experiencia de marca propia de la temporada.',
   },
   {
+    slug: 'portfolio-eventos-motos',
+    marca: '11 marcas · Grupo La Emilia',
+    titulo: 'Única responsable de eventos para todo un portfolio',
+    descripcion:
+      'Responsable única de los eventos de 11 marcas en Grupo La Emilia: calendario, presupuesto, proveedores, logística, viajes y reporting.',
+    etiquetas: ['Eventos', 'Gestión de proyectos'],
+    hice: [
+      'Planificación del calendario anual, presupuesto, control de desvíos y gestión en SAP.',
+      'Búsqueda y negociación con proveedores, logística, viajes, merch, montaje, cierre y reporting de cada evento.',
+      'Coordinación con marketing, comercial, concesionarios, agencias y diseño.',
+    ],
+    cifras: [
+      { valor: '11', etiqueta: 'marcas' },
+      { valor: '1', etiqueta: 'responsable' },
+    ],
+    eventos: ['Agrobikes', 'Expomoto Gualeguaychú', 'Supercross Suzuki', 'Rider Fest', 'Motobeat', 'Moto Travel Fest'],
+  },
+  {
     slug: 'malaguti-lanzamiento',
     marca: 'MALAGUTI · Grupo La Emilia',
     titulo: 'Lanzamiento de una marca nueva en Argentina',
@@ -102,34 +119,20 @@ export const proyectos: Proyecto[] = [
     resultado: 'Lanzamiento en Rosa Negra con prensa e influencers presentes.',
   },
   {
-    slug: 'motomel-shark-150',
-    marca: 'Motomel · Festival Un Poco de Ruido, Vélez',
-    titulo: 'Pre-lanzamiento de la Shark 150',
+    slug: 'cafeteria-de-barrio',
+    marca: 'Cafetería de especialidad · Buenos Aires',
+    titulo: 'Dos campañas para que el barrio la conozca',
     descripcion:
-      'Una activación con jam en vivo en el festival Un Poco de Ruido para mostrar la Shark 150 antes de su salida y captar contactos propios para la marca.',
-    etiquetas: ['Activación', 'Pre-lanzamiento'],
-    desafio: 'Mostrar una moto nueva en un festival de música y generar contacto real con el público.',
-    hice: 'Diseñé una activación con jam en vivo donde el público tocaba instrumentos en tandas, más registro por QR con sorteo de una Skua 150. Armé el brief y coordiné a las promotoras.',
-    resultado: 'Contactos propios captados para la marca y producto presentado antes de su salida.',
-  },
-  {
-    slug: 'portfolio-eventos-motos',
-    marca: '11 marcas · Grupo La Emilia',
-    titulo: 'Única responsable de eventos para todo un portfolio',
-    descripcion:
-      'Responsable única de los eventos de 11 marcas en Grupo La Emilia: calendario, presupuesto, proveedores, logística, viajes y reporting, con hasta nueve eventos en paralelo.',
-    etiquetas: ['Eventos', 'Gestión de proyectos'],
+      'Una cafetería de especialidad que reabrió en un local nuevo y quería hacerse conocida en el barrio: dos campañas cerradas, una en el local y otra con instituciones cercanas.',
+    etiquetas: ['Campaña', 'Gastronomía'],
+    sello: 'EN CURSO',
+    desafio: 'Reabrir en un local nuevo y sumar clientes del barrio, sin sumar un fee mensual.',
     hice: [
-      'Planificación del calendario anual, presupuesto, control de desvíos y gestión en SAP.',
-      'Búsqueda y negociación con proveedores, logística, viajes, merch, montaje, cierre y reporting de cada evento.',
-      'Coordinación con marketing, comercial, concesionarios, agencias y diseño.',
+      'Una campaña en el local: un especial del día a precio promo, con afiches en la cafetería y en el barrio.',
+      'Una campaña con 9 instituciones cercanas: 800 flyers con descuento y un beneficio diario para quienes se suman a la comunidad.',
+      'Coordino instituciones e impresiones, y mido canjes y resultados para decidir los próximos pasos.',
     ],
-    cifras: [
-      { valor: '11', etiqueta: 'marcas' },
-      { valor: '9', etiqueta: 'eventos en paralelo' },
-      { valor: '1', etiqueta: 'responsable' },
-    ],
-    eventos: ['Agrobikes', 'Expomoto Gualeguaychú', 'Supercross Suzuki', 'Rider Fest', 'Motobeat', 'Moto Travel Fest'],
+    resultado: 'En marcha desde noviembre de 2026. Cuando cierre, sumo acá los resultados.',
   },
   {
     slug: 'brut-ipa-rose',
@@ -141,15 +144,15 @@ export const proyectos: Proyecto[] = [
     hice: 'Una campaña de octubre con envíos especiales armados junto a otras marcas en alianza con Rabieta, e invitaciones al bar para degustar una cerveza especial.',
   },
   {
-    slug: 'influencers-ugc',
-    marca: 'Rabieta, Pampa y Guinness',
-    titulo: 'Influencers y UGC para tres marcas a la vez',
+    slug: 'motomel-shark-150',
+    marca: 'Motomel · Festival Un Poco de Ruido, Vélez',
+    titulo: 'Pre-lanzamiento de la Shark 150',
     descripcion:
-      'Campañas con creadores para Rabieta, Pampa y Guinness en simultáneo: selección de perfiles, fees, UGC y adaptación de campañas globales de Diageo.',
-    etiquetas: ['Influencers', 'UGC'],
-    desafio: 'Sostener comunicación con creadores para tres marcas con personalidades distintas.',
-    hice: 'Selección de perfiles, negociación de fees y condiciones, coordinación de campañas UGC y adaptación de campañas globales de Diageo al mercado local. Además capacité a nuevos ingresos del equipo.',
-    resultado: 'Campañas en simultáneo y un equipo que pasó a trabajar de forma autónoma.',
+      'Una activación con jam en vivo en el festival Un Poco de Ruido para mostrar la Shark 150 antes de su salida y captar contactos propios para la marca.',
+    etiquetas: ['Activación', 'Pre-lanzamiento'],
+    desafio: 'Mostrar una moto nueva en un festival de música y generar contacto real con el público.',
+    hice: 'Diseñé una activación con jam en vivo donde el público tocaba instrumentos en tandas, más registro por QR con sorteo de una Skua 150. Armé el brief y coordiné a las promotoras.',
+    resultado: 'Contactos propios captados para la marca y producto presentado antes de su salida.',
   },
 ];
 

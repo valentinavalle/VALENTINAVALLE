@@ -39,7 +39,7 @@ const puntos = Array.isArray(p.hice) ? p.hice : null;
   tipo="article"
 >
   <article>
-    <header class="caso tema-violeta">
+    <header class="caso tema-rojo">
       <div class="contenedor">
         <a href="/#proyectos" class="caso__volver">
           <Icono nombre="flechaIzq" />
@@ -79,7 +79,7 @@ const puntos = Array.isArray(p.hice) ? p.hice : null;
           p.desafio && (
             <section class="bloque" aria-labelledby="t-desafio">
               <h2 id="t-desafio" class="bloque__titulo">
-                <span class="subrayado-lima">El desafío</span>
+                <span class="subrayado-amarillo">El desafío</span>
               </h2>
               <p class="bloque__texto">{p.desafio}</p>
             </section>
@@ -88,7 +88,7 @@ const puntos = Array.isArray(p.hice) ? p.hice : null;
 
         <section class="bloque" aria-labelledby="t-hice">
           <h2 id="t-hice" class="bloque__titulo">
-            <span class="subrayado-lima">Qué hice</span>
+            <span class="subrayado-amarillo">Qué hice</span>
           </h2>
           {
             puntos ? (
@@ -107,7 +107,7 @@ const puntos = Array.isArray(p.hice) ? p.hice : null;
           p.eventos && (
             <section class="bloque" aria-labelledby="t-eventos">
               <h2 id="t-eventos" class="bloque__titulo">
-                <span class="subrayado-lima">Algunos eventos</span>
+                <span class="subrayado-amarillo">Algunos eventos</span>
               </h2>
               <ul class="chips">
                 {p.eventos.map((e) => (
@@ -122,7 +122,7 @@ const puntos = Array.isArray(p.hice) ? p.hice : null;
           (p.resultado || p.destacado) && (
             <section class="bloque" aria-labelledby="t-resultado">
               <h2 id="t-resultado" class="bloque__titulo">
-                <span class="subrayado-lima">Resultado</span>
+                <span class="subrayado-amarillo">Resultado</span>
               </h2>
               <div class="bloque__texto">
                 {p.destacado && <p class="destacado">{p.destacado}</p>}
@@ -149,7 +149,7 @@ const puntos = Array.isArray(p.hice) ? p.hice : null;
 
     {
       galeria.length > 0 && (
-        <section class="seccion tema-lavanda galeria" aria-labelledby="t-galeria">
+        <section class="seccion tema-crema galeria" aria-labelledby="t-galeria">
           <div class="contenedor">
             <h2 id="t-galeria" class="titulo-seccion">Galería</h2>
             <ul class="galeria__lista">
@@ -205,12 +205,12 @@ const puntos = Array.isArray(p.hice) ? p.hice : null;
       </div>
     </nav>
 
-    <section class="cierre tema-violeta" aria-labelledby="t-cierre">
+    <section class="cierre tema-rojo" aria-labelledby="t-cierre">
       <div class="contenedor cierre__fila">
-        <h2 id="t-cierre" class="titulo cierre__titulo">¿Armamos algo así?</h2>
+        <h2 id="t-cierre" class="titulo cierre__titulo">¿Lo charlamos?</h2>
         <div class="cierre__botones">
-          <a href={`mailto:${perfil.contacto.mail}`} class="btn btn--lima">Escribime un mail</a>
-          <a href={perfil.contacto.whatsappLink} class="btn btn--rosa" target="_blank" rel="noopener">WhatsApp</a>
+          <a href={`mailto:${perfil.contacto.mail}`} class="btn btn--amarillo">Escribime un mail</a>
+          <a href={perfil.contacto.cv} class="btn btn--hueso" download>Descargar CV</a>
         </div>
       </div>
     </section>
@@ -231,7 +231,7 @@ const puntos = Array.isArray(p.hice) ? p.hice : null;
     margin-bottom: 2rem;
   }
   .caso__volver:hover {
-    color: var(--lima);
+    color: var(--amarillo);
   }
   .caso__volver :global(svg) {
     width: 1.1rem;
@@ -244,7 +244,7 @@ const puntos = Array.isArray(p.hice) ? p.hice : null;
     margin-bottom: 1.25rem;
   }
   .caso__marca {
-    color: var(--lima);
+    color: var(--amarillo);
     font-weight: 500;
     line-height: 1.35;
   }
@@ -260,7 +260,7 @@ const puntos = Array.isArray(p.hice) ? p.hice : null;
     gap: 0.5rem;
   }
 
-  /* La portada "cuelga" del bloque violeta */
+  /* La portada "cuelga" del bloque rojo */
   .caso__portada {
     margin-top: calc(-1 * clamp(1.5rem, 4vw, 2.5rem));
     position: relative;
@@ -308,7 +308,7 @@ const puntos = Array.isArray(p.hice) ? p.hice : null;
     width: 0.75rem;
     height: 0.75rem;
     border-radius: 50%;
-    background: var(--violeta);
+    background: var(--rojo);
   }
   .chips {
     display: flex;
@@ -320,8 +320,8 @@ const puntos = Array.isArray(p.hice) ? p.hice : null;
     padding: clamp(1.25rem, 4vw, 2.25rem) clamp(1.5rem, 5vw, 3.5rem);
     margin-bottom: 1.25rem;
     border-radius: var(--radio-l);
-    background: var(--violeta);
-    color: var(--lima);
+    background: var(--rojo);
+    color: var(--amarillo);
     font-family: var(--fuente-titulo);
     font-weight: 700;
     font-size: clamp(2.5rem, 12vw, 6.5rem);
@@ -333,7 +333,7 @@ const puntos = Array.isArray(p.hice) ? p.hice : null;
     gap: 1.5rem;
     margin-top: clamp(1.5rem, 4vw, 2.5rem);
     padding: clamp(1.75rem, 5vw, 3rem);
-    background: var(--violeta);
+    background: var(--rojo);
     color: var(--blanco);
     border-radius: var(--radio-l);
   }
@@ -347,7 +347,7 @@ const puntos = Array.isArray(p.hice) ? p.hice : null;
     font-weight: 700;
     font-size: clamp(3rem, 9vw, 4.75rem);
     line-height: 1;
-    color: var(--lima);
+    color: var(--amarillo);
     min-width: 1.1ch;
   }
   .cifras__etiqueta {
@@ -382,8 +382,8 @@ const puntos = Array.isArray(p.hice) ? p.hice : null;
     gap: 0.6rem;
     padding: 1.25rem 1.5rem;
     border-radius: var(--radio-m);
-    background: var(--lavanda);
-    color: var(--tinta);
+    background: var(--crema);
+    color: var(--marron);
     text-decoration: none;
     transition:
       transform 0.25s ease,
@@ -392,7 +392,7 @@ const puntos = Array.isArray(p.hice) ? p.hice : null;
   }
   .otro:hover {
     transform: translateY(-4px);
-    background: var(--violeta);
+    background: var(--rojo);
     color: var(--blanco);
   }
   .otro__dir {

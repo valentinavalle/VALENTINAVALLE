@@ -5,10 +5,10 @@ import Icono from './Icono.astro';
 const { contacto: c, contactoSeccion: s } = perfil;
 ---
 
-<section id="contacto" class="seccion tema-violeta contacto" aria-labelledby="contacto-titulo">
+<section id="contacto" class="seccion tema-rojo contacto" aria-labelledby="contacto-titulo">
   <svg class="contacto__blob" viewBox="0 0 200 200" aria-hidden="true">
     <path
-      fill="var(--lima)"
+      fill="var(--amarillo)"
       transform="translate(100 100)"
       d="M44.7,-51.2C56.9,-40.3,64.6,-24.4,66.5,-7.9C68.4,8.6,64.5,25.7,54.6,38.5C44.7,51.3,28.8,59.8,11.3,63.5C-6.2,67.2,-25.3,66.1,-40.5,57C-55.7,47.9,-67,30.8,-69.9,12.7C-72.8,-5.4,-67.3,-24.5,-55.9,-35.6C-44.5,-46.7,-27.2,-49.8,-10.6,-53.4C6,-57,32.5,-62.1,44.7,-51.2Z"
     ></path>
@@ -19,11 +19,11 @@ const { contacto: c, contactoSeccion: s } = perfil;
     <p class="bajada reveal" style="--retraso: 0.08s">{s.bajada}</p>
 
     <div class="contacto__botones reveal" style="--retraso: 0.16s">
-      <a href={`mailto:${c.mail}`} class="btn btn--lima">
+      <a href={`mailto:${c.mail}`} class="btn btn--amarillo">
         <Icono nombre="email" />
         Escribime un mail
       </a>
-      <a href={c.whatsappLink} class="btn btn--rosa" target="_blank" rel="noopener">
+      <a href={c.whatsappLink} class="btn btn--hueso" target="_blank" rel="noopener">
         <Icono nombre="whatsapp" />
         WhatsApp
       </a>
@@ -33,7 +33,11 @@ const { contacto: c, contactoSeccion: s } = perfil;
       </a>
       <a href={c.cv} class="btn btn--borde-claro" download>
         <Icono nombre="descargar" />
-        Descargar CV
+        CV en español
+      </a>
+      <a href={c.cvEn} class="btn btn--borde-claro" download lang="en">
+        <Icono nombre="descargar" />
+        CV in English
       </a>
     </div>
 
@@ -76,7 +80,7 @@ const { contacto: c, contactoSeccion: s } = perfil;
     color: var(--blanco);
   }
   .contacto__datos a:hover {
-    color: var(--lima);
+    color: var(--amarillo);
   }
   .contacto__blob {
     position: absolute;

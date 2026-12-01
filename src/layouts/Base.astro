@@ -39,7 +39,7 @@ const datosPersona = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
-    <meta name="theme-color" content="#6B3DF5" />
+    <meta name="theme-color" content="#BE151B" />
     <link rel="canonical" href={canonica} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -60,7 +60,7 @@ const datosPersona = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Unbounded:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
@@ -79,26 +79,51 @@ const datosPersona = {
 
     <script>
       // Aparición suave de los elementos .reveal al entrar en pantalla.
-      const elementos = document.querySelectorAll<HTMLElement>('.reveal');
+      // Regla de oro: el contenido nunca puede quedar oculto. Por eso:
+      //  - lo que ya está en pantalla al cargar se muestra al instante (sin animar),
+      //  - si la pestaña carga en segundo plano, se muestra todo de una,
+      //  - hay un seguro a los 2,5 s para lo que esté en pantalla,
+      //  - y en CSS, todo se muestra solo a los 6 s aunque falle el JS.
+      const elementos = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
+      const mostrar = (el: HTMLElement) => el.classList.remove('reveal');
+      const mostrarTodo = () => elementos.forEach(mostrar);
       const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (sinMovimiento || !('IntersectionObserver' in window)) {
-        elementos.forEach((el) => el.classList.add('visible'));
+
+      if (sinMovimiento || !('IntersectionObserver' in window) || document.visibilityState !== 'visible') {
+        mostrarTodo();
       } else {
+        const alto = window.innerHeight;
+        const pendientes = elementos.filter((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < alto && r.bottom > 0) {
+            mostrar(el);
+            return false;
+          }
+          return true;
+        });
         const observador = new IntersectionObserver(
           (entradas) => {
             entradas.forEach((entrada) => {
-              if (entrada.isIntersecting) {
-                const el = entrada.target as HTMLElement;
-                el.classList.add('visible');
-                observador.unobserve(el);
-                // Terminada la aparición, se libera el elemento para que sus hovers funcionen normal.
-                setTimeout(() => el.classList.remove('reveal', 'visible'), 1300);
-              }
+              if (!entrada.isIntersecting) return;
+              const el = entrada.target as HTMLElement;
+              el.classList.add('visible');
+              observador.unobserve(el);
+              setTimeout(() => el.classList.remove('reveal', 'visible'), 1300);
             });
           },
           { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
         );
-        elementos.forEach((el) => observador.observe(el));
+        pendientes.forEach((el) => observador.observe(el));
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState !== 'visible') mostrarTodo();
+        });
+        // Seguro: a los 2,5 s, nada de lo que está en pantalla puede seguir oculto.
+        setTimeout(() => {
+          pendientes.forEach((el) => {
+            const r = el.getBoundingClientRect();
+            if (r.top < window.innerHeight && r.bottom > 0) mostrar(el);
+          });
+        }, 2500);
       }
     </script>
   </body>

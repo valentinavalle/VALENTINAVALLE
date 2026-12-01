@@ -2,10 +2,10 @@
 import { perfil } from '../data/perfil';
 
 const { marcas } = perfil;
-const estilos = ['lima', 'borde', 'violeta', 'borde', 'rosa', 'borde', 'borde'];
+const estilos = ['amarillo', 'borde', 'rojo', 'borde', 'hueso', 'borde', 'borde'];
 ---
 
-<section id="marcas" class="seccion tema-tinta" aria-labelledby="marcas-titulo">
+<section id="marcas" class="seccion tema-marron" aria-labelledby="marcas-titulo">
   <div class="contenedor">
     <h2 id="marcas-titulo" class="titulo-seccion reveal">{marcas.titulo}</h2>
     <p class="bajada marcas__bajada reveal">{marcas.bajada}</p>
@@ -33,18 +33,18 @@ const estilos = ['lima', 'borde', 'violeta', 'borde', 'rosa', 'borde', 'borde'];
     font-size: clamp(0.95rem, 2.2vw, 1.25rem);
     line-height: 1.2;
   }
-  .marca--lima {
-    background: var(--lima);
-    color: var(--tinta);
+  .marca--amarillo {
+    background: var(--amarillo);
+    color: var(--marron);
     transform: rotate(-2deg);
   }
-  .marca--rosa {
-    background: var(--rosa);
-    color: var(--tinta);
+  .marca--hueso {
+    background: var(--hueso);
+    color: var(--marron);
     transform: rotate(2deg);
   }
-  .marca--violeta {
-    background: var(--violeta);
+  .marca--rojo {
+    background: var(--rojo);
     color: var(--blanco);
   }
   .marca--borde {

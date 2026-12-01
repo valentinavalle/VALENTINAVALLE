@@ -4,7 +4,7 @@ import { perfil } from '../data/perfil';
 const { trayectoria } = perfil;
 ---
 
-<section id="trayectoria" class="seccion tema-lavanda" aria-labelledby="trayectoria-titulo">
+<section id="trayectoria" class="seccion tema-crema" aria-labelledby="trayectoria-titulo">
   <div class="contenedor">
     <h2 id="trayectoria-titulo" class="titulo-seccion reveal">{trayectoria.titulo}</h2>
 
@@ -29,6 +29,28 @@ const { trayectoria } = perfil;
         ))
       }
     </ol>
+
+    <div class="extra reveal">
+      <div class="extra__bloque">
+        <h3 class="extra__titulo">Formación</h3>
+        <ul class="extra__lista">
+          {
+            trayectoria.formacion.map((f) => (
+              <li>
+                <strong>{f.titulo}</strong>
+                <span>{f.detalle}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="extra__bloque">
+        <h3 class="extra__titulo">Idiomas</h3>
+        <p>{trayectoria.idiomas}</p>
+        <h3 class="extra__titulo extra__titulo--sep">Herramientas</h3>
+        <p>{trayectoria.herramientas}</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -54,8 +76,8 @@ const { trayectoria } = perfil;
     display: inline-flex;
     padding: 0.4rem 1rem;
     border-radius: var(--pildora);
-    background: var(--lima);
-    color: var(--tinta);
+    background: var(--amarillo);
+    color: var(--marron);
     font-family: var(--fuente-titulo);
     font-weight: 500;
     font-size: 0.78rem;
@@ -70,13 +92,13 @@ const { trayectoria } = perfil;
   }
   .puesto__rol {
     font-weight: 500;
-    color: var(--violeta);
+    color: var(--rojo);
     margin-bottom: 0.9rem;
   }
   .puesto__puntos {
     display: grid;
     gap: 0.4rem;
-    color: var(--tinta-suave);
+    color: var(--marron-suave);
   }
   .puesto__puntos li {
     position: relative;
@@ -90,10 +112,50 @@ const { trayectoria } = perfil;
     width: 0.6rem;
     height: 0.6rem;
     border-radius: 50%;
-    background: var(--violeta);
+    background: var(--rojo);
+  }
+
+  .extra {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .extra__bloque {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--radio-m);
+    background: var(--oliva);
+    color: var(--hueso);
+  }
+  .extra__bloque + .extra__bloque {
+    background: var(--marron);
+  }
+  .extra__titulo {
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--amarillo);
+    margin-bottom: 0.9rem;
+  }
+  .extra__titulo--sep {
+    margin-top: 1.5rem;
+  }
+  .extra__lista {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .extra__lista li {
+    display: grid;
+    gap: 0.1rem;
+  }
+  .extra__lista span {
+    color: var(--crema);
+    font-size: 0.9375rem;
   }
 
   @media (min-width: 900px) {
+    .extra {
+      grid-template-columns: 1.2fr 1fr;
+    }
     .puesto {
       grid-template-columns: 240px 1fr;
       gap: 2.5rem;

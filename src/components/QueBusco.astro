@@ -1,0 +1,113 @@
+---
+import { perfil } from '../data/perfil';
+
+const { busqueda: b } = perfil;
+---
+
+<section id="que-busco" class="seccion tema-oliva busco" aria-labelledby="que-busco-titulo">
+  <div class="contenedor">
+    <div class="busco__grilla">
+      <div>
+        <h2 id="que-busco-titulo" class="titulo-seccion reveal">{b.titulo}</h2>
+        <p class="bajada busco__bajada reveal">{b.bajada}</p>
+        <ul class="busco__modalidad reveal" aria-label="Modalidad">
+          {b.modalidad.map((m) => <li>{m}</li>)}
+        </ul>
+      </div>
+
+      <ol class="busco__roles">
+        {
+          b.roles.map((r, i) => (
+            <li class="rol reveal" style={`--retraso: ${i * 0.06}s`}>
+              <span class="rol__numero" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3 class="rol__titulo">{r.titulo}</h3>
+                <p class="rol__texto">{r.texto}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <p class="busco__nota reveal">{b.nota}</p>
+  </div>
+</section>
+
+<style>
+  .busco__grilla {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .busco__bajada {
+    margin-top: calc(-1 * clamp(0.75rem, 2vw, 1.75rem));
+    max-width: 40ch;
+  }
+  .busco__modalidad {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .busco__modalidad li {
+    padding: 0.4rem 1rem;
+    border-radius: var(--pildora);
+    border: 1.5px solid var(--crema);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .busco__roles {
+    display: grid;
+    gap: 1rem;
+  }
+  .rol {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    border-radius: var(--radio-m);
+    background: var(--hueso);
+    color: var(--marron);
+  }
+  .rol__numero {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--rojo);
+    color: var(--hueso);
+    font-family: var(--fuente-titulo);
+    font-weight: 800;
+    font-size: 1.25rem;
+  }
+  .rol:first-child .rol__numero {
+    background: var(--amarillo);
+    color: var(--marron);
+  }
+  .rol__titulo {
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: clamp(1.15rem, 2.4vw, 1.35rem);
+    line-height: 1.2;
+    margin-bottom: 0.35rem;
+  }
+  .rol__texto {
+    color: var(--marron-suave);
+  }
+  .busco__nota {
+    margin-top: clamp(2rem, 5vw, 3rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(251 243 228 / 0.3);
+    max-width: 70ch;
+    color: var(--crema);
+  }
+  @media (min-width: 900px) {
+    .busco__grilla {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+</style>
