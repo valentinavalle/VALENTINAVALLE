@@ -23,6 +23,8 @@ export interface Proyecto {
   /** Una o dos frases: se usa como meta description al compartir el caso. */
   descripcion: string;
   etiquetas: string[];
+  /** En qué grupo aparece en el home: casos de marca o de experiencias. */
+  tipo: 'marca' | 'experiencia';
   /** Sello sobre la tarjeta (ej. "EN CURSO"). */
   sello?: string;
   desafio?: string;
@@ -42,6 +44,7 @@ export interface Proyecto {
 export const proyectos: Proyecto[] = [
   {
     slug: 'influencers-ugc',
+    tipo: 'marca',
     marca: 'Rabieta, Pampa y Guinness',
     titulo: 'Influencers y UGC para tres marcas a la vez',
     descripcion:
@@ -59,6 +62,7 @@ export const proyectos: Proyecto[] = [
   },
   {
     slug: 'rabieta-x-kakawa',
+    tipo: 'marca',
     marca: 'Cervecería Rabieta × Kakawa',
     titulo: 'Una cerveza de chocolate en colaboración',
     descripcion:
@@ -69,6 +73,7 @@ export const proyectos: Proyecto[] = [
   },
   {
     slug: 'disoluta',
+    tipo: 'marca',
     marca: 'Cervecería Rabieta',
     titulo: 'DISOLUTA, una edición limitada con relato',
     descripcion:
@@ -80,6 +85,7 @@ export const proyectos: Proyecto[] = [
   },
   {
     slug: 'primavera-pampa-rabieta',
+    tipo: 'marca',
     marca: 'Pampa y Rabieta · Cervecería Rabieta',
     titulo: 'Primavera: flores en el vaso',
     descripcion:
@@ -90,7 +96,35 @@ export const proyectos: Proyecto[] = [
     resultado: 'Campaña con presencia en redes y en medios, y una experiencia de marca propia de la temporada.',
   },
   {
+    slug: 'brut-ipa-rose',
+    tipo: 'marca',
+    marca: 'Cervecería Rabieta',
+    titulo: 'Brut IPA Rosé, por la prevención del cáncer de mama',
+    descripcion:
+      'Una campaña de octubre por la prevención del cáncer de mama: envíos especiales junto a otras marcas e invitaciones al bar para degustar una cerveza especial.',
+    etiquetas: ['Campaña', 'Cobranding'],
+    hice: 'Una campaña de octubre con envíos especiales armados junto a otras marcas en alianza con Rabieta, e invitaciones al bar para degustar una cerveza especial.',
+  },
+  {
+    slug: 'cafeteria-de-barrio',
+    tipo: 'marca',
+    marca: 'Cafetería de especialidad · Buenos Aires',
+    titulo: 'Dos campañas para que el barrio la conozca',
+    descripcion:
+      'Una cafetería de especialidad que reabrió en un local nuevo y quería hacerse conocida en el barrio: dos campañas cerradas, una en el local y otra con instituciones cercanas.',
+    etiquetas: ['Campaña', 'Gastronomía'],
+    sello: 'EN CURSO',
+    desafio: 'Reabrir en un local nuevo y sumar clientes del barrio, sin sumar un fee mensual.',
+    hice: [
+      'Una campaña en el local: un especial del día a precio promo, con afiches en la cafetería y en el barrio.',
+      'Una campaña con 9 instituciones cercanas: 800 flyers con descuento y un beneficio diario para quienes se suman a la comunidad.',
+      'Coordino instituciones e impresiones, y mido canjes y resultados para decidir los próximos pasos.',
+    ],
+    resultado: 'En marcha desde noviembre de 2026. Cuando cierre, sumo acá los resultados.',
+  },
+  {
     slug: 'portfolio-eventos-motos',
+    tipo: 'experiencia',
     marca: '11 marcas · Grupo La Emilia',
     titulo: 'Única responsable de eventos para todo un portfolio',
     descripcion:
@@ -109,6 +143,7 @@ export const proyectos: Proyecto[] = [
   },
   {
     slug: 'malaguti-lanzamiento',
+    tipo: 'experiencia',
     marca: 'MALAGUTI · Grupo La Emilia',
     titulo: 'Lanzamiento de una marca nueva en Argentina',
     descripcion:
@@ -119,32 +154,8 @@ export const proyectos: Proyecto[] = [
     resultado: 'Lanzamiento en Rosa Negra con prensa e influencers presentes.',
   },
   {
-    slug: 'cafeteria-de-barrio',
-    marca: 'Cafetería de especialidad · Buenos Aires',
-    titulo: 'Dos campañas para que el barrio la conozca',
-    descripcion:
-      'Una cafetería de especialidad que reabrió en un local nuevo y quería hacerse conocida en el barrio: dos campañas cerradas, una en el local y otra con instituciones cercanas.',
-    etiquetas: ['Campaña', 'Gastronomía'],
-    sello: 'EN CURSO',
-    desafio: 'Reabrir en un local nuevo y sumar clientes del barrio, sin sumar un fee mensual.',
-    hice: [
-      'Una campaña en el local: un especial del día a precio promo, con afiches en la cafetería y en el barrio.',
-      'Una campaña con 9 instituciones cercanas: 800 flyers con descuento y un beneficio diario para quienes se suman a la comunidad.',
-      'Coordino instituciones e impresiones, y mido canjes y resultados para decidir los próximos pasos.',
-    ],
-    resultado: 'En marcha desde noviembre de 2026. Cuando cierre, sumo acá los resultados.',
-  },
-  {
-    slug: 'brut-ipa-rose',
-    marca: 'Cervecería Rabieta',
-    titulo: 'Brut IPA Rosé, por la prevención del cáncer de mama',
-    descripcion:
-      'Una campaña de octubre por la prevención del cáncer de mama: envíos especiales junto a otras marcas e invitaciones al bar para degustar una cerveza especial.',
-    etiquetas: ['Campaña', 'Cobranding'],
-    hice: 'Una campaña de octubre con envíos especiales armados junto a otras marcas en alianza con Rabieta, e invitaciones al bar para degustar una cerveza especial.',
-  },
-  {
     slug: 'motomel-shark-150',
+    tipo: 'experiencia',
     marca: 'Motomel · Festival Un Poco de Ruido, Vélez',
     titulo: 'Pre-lanzamiento de la Shark 150',
     descripcion:

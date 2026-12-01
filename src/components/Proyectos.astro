@@ -3,13 +3,16 @@ import { perfil } from '../data/perfil';
 import { proyectos, numeroDe } from '../data/proyectos';
 import ProyectoCard from './ProyectoCard.astro';
 
-// En el home se muestran todos los casos.
-const enHome = proyectos;
-
 const { proyectos: textos } = perfil;
-// La tarjeta "¿Tu equipo busca a alguien así?" completa la última fila de la grilla de 3 columnas.
-const resto = enHome.length % 3;
-const spanCta = resto === 0 ? 3 : 3 - resto;
+
+// Dos grupos: casos de marca y casos de experiencias. El número sigue el orden de proyectos.ts.
+const grupos = [
+  { id: 'marca', titulo: 'Casos de marca', bajada: 'Campañas, lanzamientos y creadores.' },
+  { id: 'experiencia', titulo: 'Casos de experiencias', bajada: 'Eventos, activaciones y lanzamientos en vivo.' },
+].map((g) => ({
+  ...g,
+  casos: proyectos.map((p, i) => ({ p, numero: numeroDe(i) })).filter(({ p }) => p.tipo === g.id),
+}));
 ---
 
 <section id="proyectos" class="seccion tema-blanco" aria-labelledby="proyectos-titulo">
@@ -17,19 +20,28 @@ const spanCta = resto === 0 ? 3 : 3 - resto;
     <h2 id="proyectos-titulo" class="titulo-seccion reveal">{textos.titulo}</h2>
     <p class="bajada proyectos__bajada reveal">{textos.bajada}</p>
 
-    <ul class="grilla">
-      {
-        enHome.map((p, i) => (
-          <li class="reveal" style={`--retraso: ${(i % 3) * 0.08}s`}>
-            <ProyectoCard proyecto={p} numero={numeroDe(i)} />
-          </li>
-        ))
-      }
-      <li class="cta-card reveal" style={`--span-cta: ${spanCta}`}>
-        <p class="cta-card__texto">¿Tu equipo busca a alguien así?</p>
-        <a href="#contacto" class="btn btn--rojo">Hablemos</a>
-      </li>
-    </ul>
+    {
+      grupos.map((g) => (
+        <div class="grupo">
+          <div class="grupo__cabecera reveal">
+            <h3 class="grupo__titulo">{g.titulo}</h3>
+            <p class="grupo__bajada">{g.bajada}</p>
+          </div>
+          <ul class="grilla">
+            {g.casos.map(({ p, numero }, i) => (
+              <li class="reveal" style={`--retraso: ${(i % 3) * 0.08}s`}>
+                <ProyectoCard proyecto={p} numero={numero} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+
+    <div class="cta-card reveal">
+      <p class="cta-card__texto">¿Tu equipo busca a alguien así?</p>
+      <a href="#contacto" class="btn btn--rojo">Hablemos</a>
+    </div>
   </div>
 </section>
 
@@ -42,7 +54,30 @@ const spanCta = resto === 0 ? 3 : 3 - resto;
     display: grid;
     gap: 1.25rem;
   }
+  .grupo + .grupo {
+    margin-top: clamp(3rem, 7vw, 4.5rem);
+  }
+  .grupo__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--rojo);
+  }
+  .grupo__titulo {
+    font-family: var(--fuente-titulo);
+    font-weight: 800;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    line-height: 1.15;
+    color: var(--rojo);
+  }
+  .grupo__bajada {
+    color: var(--marron-suave);
+  }
   .cta-card {
+    margin-top: clamp(2.5rem, 6vw, 3.5rem);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -50,7 +85,7 @@ const spanCta = resto === 0 ? 3 : 3 - resto;
     gap: 1.5rem;
     padding: clamp(1.75rem, 4vw, 2.5rem);
     border-radius: var(--radio-m);
-    background: var(--hueso);
+    background: var(--amarillo);
     color: var(--marron);
   }
   .cta-card__texto {
@@ -70,7 +105,9 @@ const spanCta = resto === 0 ? 3 : 3 - resto;
       gap: 1.5rem;
     }
     .cta-card {
-      grid-column: span var(--span-cta, 2);
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
     }
   }
 </style>
