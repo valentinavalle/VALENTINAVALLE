@@ -10,6 +10,8 @@ const anio = new Date().getFullYear();
       <li><a href={`mailto:${perfil.contacto.mail}`}>Mail</a></li>
       <li><a href={perfil.contacto.whatsappLink} target="_blank" rel="noopener">WhatsApp</a></li>
       <li><a href={perfil.contacto.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href={perfil.contacto.cv.es} download>CV (ES)</a></li>
+      <li><a href={perfil.contacto.cv.en} download lang="en" hreflang="en">CV (EN)</a></li>
     </ul>
   </div>
 </footer>
@@ -29,7 +31,8 @@ const anio = new Date().getFullYear();
   }
   .pie__links {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
   }
   .pie a {
     color: var(--blanco);

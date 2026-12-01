@@ -31,9 +31,13 @@ const { contacto: c, contactoSeccion: s } = perfil;
         <Icono nombre="linkedin" />
         LinkedIn
       </a>
-      <a href={c.cv} class="btn btn--borde-claro" download>
+      <a href={c.cv.es} class="btn btn--borde-claro" download>
         <Icono nombre="descargar" />
-        Descargar CV
+        CV en español
+      </a>
+      <a href={c.cv.en} class="btn btn--borde-claro" download lang="en" hreflang="en">
+        <Icono nombre="descargar" />
+        CV in English
       </a>
     </div>
 
@@ -41,6 +45,8 @@ const { contacto: c, contactoSeccion: s } = perfil;
       <a href={`mailto:${c.mail}`}>{c.mail}</a>
       <span aria-hidden="true">·</span>
       <a href={c.whatsappLink} target="_blank" rel="noopener">{c.whatsappTexto}</a>
+      <span aria-hidden="true">·</span>
+      <a href={c.linkedin} target="_blank" rel="noopener">{c.linkedin.replace('https://www.', '')}</a>
     </p>
   </div>
 </section>

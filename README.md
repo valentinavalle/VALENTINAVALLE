@@ -10,7 +10,7 @@ Sitio estático hecho con [Astro](https://astro.build). Español rioplatense, CS
 | Los casos (proyectos)            | `src/data/proyectos.ts`                                      |
 | Tu foto                          | `src/assets/perfil/` (cualquier `.jpg/.png/.webp`)           |
 | Fotos de un caso                 | `src/assets/proyectos/<slug>/`                               |
-| CV                               | `public/cv/CV_Valentina_Valle_2026.pdf` (respetá ese nombre) |
+| CV                               | `public/cv/CV_Valentina_Valle_2026_ES.pdf` y `_EN.pdf` (respetá esos nombres) |
 | Colores y tipografías            | `src/styles/global.css` (variables al inicio)                |
 | Imagen al compartir el link      | `public/og.png` (1200×630)                                   |
 

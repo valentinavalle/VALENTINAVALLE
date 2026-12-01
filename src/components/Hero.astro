@@ -19,6 +19,15 @@ import Icono from './Icono.astro';
         <a href="#proyectos" class="btn btn--lima">Ver proyectos</a>
         <a href="#contacto" class="btn btn--rosa">Hablemos</a>
       </div>
+      <p class="hero__cv reveal" style="--retraso: 0.32s">
+        <Icono nombre="descargar" />
+        <span>Descargar CV:</span>
+        <a href={perfil.contacto.cv.es} download>Español</a>
+        <span aria-hidden="true">·</span>
+        <a href={perfil.contacto.cv.en} download lang="en" hreflang="en">English</a>
+        <span aria-hidden="true">·</span>
+        <a href={`mailto:${perfil.contacto.mail}`}>{perfil.contacto.mail}</a>
+      </p>
     </div>
 
     <div class="hero__arte" aria-hidden="true">
@@ -79,6 +88,29 @@ import Icono from './Icono.astro';
     display: flex;
     flex-wrap: wrap;
     gap: 0.85rem;
+  }
+  .hero__cv {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.6rem;
+    font-size: 0.9375rem;
+  }
+  .hero__cv :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--lima);
+  }
+  .hero__cv a {
+    color: var(--blanco);
+    font-weight: 600;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .hero__cv a:hover {
+    color: var(--lima);
   }
 
   /* Forma orgánica + sello (decorativos) */

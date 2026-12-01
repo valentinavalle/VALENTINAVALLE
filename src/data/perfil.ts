@@ -18,12 +18,15 @@ export const perfil = {
   },
 
   contacto: {
-    mail: 'valentinavpicco@gmail.com',
+    mail: 'valentina.valle@outlook.es',
     whatsappTexto: '+54 9 11 3840-6375',
     whatsappLink: 'https://wa.me/5491138406375',
     linkedin: 'https://www.linkedin.com/in/valentina-valle1',
-    // El PDF va en public/cv/ con exactamente este nombre.
-    cv: '/cv/CV_Valentina_Valle_2026.pdf',
+    // Los PDF van en public/cv/ con exactamente estos nombres.
+    cv: {
+      es: '/cv/CV_Valentina_Valle_2026_ES.pdf',
+      en: '/cv/CV_Valentina_Valle_2026_EN.pdf',
+    },
   },
 
   navegacion: [
@@ -40,7 +43,7 @@ export const perfil = {
   sobreMi: {
     titulo: 'Sobre mí',
     texto:
-      'Licenciada en Comunicación Social, con más de cinco años en marketing y brand experience en Sancor Seguros, Cervecería Rabieta y Grupo La Emilia. Hoy lanzo productos y armo experiencias para marcas de bebidas y gastronomía.',
+      'Licenciada en Comunicación Social, con más de cinco años en marketing y brand experience en Sancor Seguros, Cervecería Rabieta y Grupo La Emilia. Hoy soy consultora freelance: influencer marketing con creadores UGC y proyectos para gastronomía.',
     // Se muestra en lugar de la foto mientras no subas una a src/assets/perfil/.
     cita: 'Me muevo igual de cómoda en lo creativo que en lo operativo.',
     cifras: [
@@ -109,11 +112,14 @@ export const perfil = {
     titulo: 'Trayectoria',
     items: [
       {
-        fecha: 'Oct 2026 – hoy',
+        fecha: 'Nov 2026 – hoy',
         empresa: 'Freelance',
-        rol: 'Lanzamientos y experiencias de marca',
+        rol: 'Consultora de Marketing',
         actual: true,
-        puntos: ['Lanzamientos, experiencias de marca y PM de marketing para bebidas y gastronomía.'],
+        puntos: [
+          'Influencer marketing para una empresa del exterior: reclutamiento y gestión de creadores UGC en Argentina.',
+          'Campañas y proyectos de comunicación para locales gastronómicos.',
+        ],
       },
       {
         fecha: 'Sep 2025 – Oct 2026',
@@ -161,6 +167,7 @@ export const perfil = {
     formacion: {
       titulo: 'Formación',
       items: [
+        { titulo: 'Creatividad Integral (curso anual)', detalle: 'Brother, Escuela de Creativos, mar – nov 2027' },
         { titulo: 'Licenciatura en Comunicación Social, orientación Publicidad', detalle: 'UCES, 2026' },
         { titulo: 'Liderazgo y Gestión de Equipos', detalle: 'Coderhouse, 2024' },
       ],

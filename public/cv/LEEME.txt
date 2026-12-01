@@ -1,2 +1,5 @@
-Poné acá tu CV en PDF con este nombre exacto: CV_Valentina_Valle_2026.pdf
-(El botón "Descargar CV" del sitio apunta a ese archivo.)
+Acá van los CV en PDF, con estos nombres exactos:
+- CV_Valentina_Valle_2026_ES.pdf (español)
+- CV_Valentina_Valle_2026_EN.pdf (inglés)
+Los botones "CV en español" y "CV in English" del sitio apuntan a esos archivos.
+El link viejo /cv/CV_Valentina_Valle_2026.pdf redirige al CV en español (ver vercel.json).
